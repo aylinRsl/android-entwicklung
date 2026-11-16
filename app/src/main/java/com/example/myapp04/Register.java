@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -20,12 +21,16 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 
 public class Register extends AppCompatActivity {
-    EditText etUsername, etEmail, etPassword, etPasswort2;
+    EditText etUsername, etEmail, etPassword, etPassword2;
+    TextView tvLogin;
     Button btnRegistrieren;
     FirebaseAuth fAuth;
     ProgressBar progressBar;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,23 +45,34 @@ public class Register extends AppCompatActivity {
         etUsername      = findViewById(R.id.etUsername);
         etEmail         = findViewById(R.id.etEmail);
         etPassword      = findViewById(R.id.etPassword);
-        etPasswort2     = findViewById(R.id.etPasswort2);
+        etPassword2     = findViewById(R.id.etPassword2);
         btnRegistrieren = findViewById(R.id.btnRegistrieren);
+        tvLogin         = findViewById(R.id.tvLogin);
 
+        //Firebase instanz, progressBar für die registrierung
         fAuth = FirebaseAuth.getInstance();
         progressBar = findViewById(R.id.progressBar);
 
-        if(fAuth.getCurrentUser() != null) {
+        //Check ob schon ein Account existiert
+        if (fAuth.getCurrentUser() != null) {
             startActivity(new Intent(getApplicationContext(), MainActivity.class));
             finish();
         }
+
+        //Registrieren-Button Listener
         btnRegistrieren.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                String username = etUsername.getText().toString().trim();
                 String email = etEmail.getText().toString().trim();
                 String password = etPassword.getText().toString().trim();
-                String password2 = etPasswort2.getText().toString().trim();
+                String password2 = etPassword2.getText().toString().trim();
 
+                // check input
+                if (TextUtils.isEmpty(username)) {
+                    etUsername.setError("Bitte einen Username eingeben.");
+                    return;
+                }
                 if (TextUtils.isEmpty(email)) {
                     etEmail.setError("Bitte eine EMail eingeben.");
                     return;
@@ -65,17 +81,12 @@ public class Register extends AppCompatActivity {
                     etPassword.setError("Bitte ein Passwort eingeben.");
                     return;
                 }
-
-                if (TextUtils.isEmpty(password2)) {
-                    etPasswort2.setError("Bitte das Passwort wiederholen.");
-                    return;
-                }
                 if (password.length() < 6) {
                     etPassword.setError("Das Passwort muss mind. 6 Zeichen haben.");
                     return;
                 }
                 if (!password.equals(password2)) {
-                    etPasswort2.setError("Die Passwörter stimmen nicht überein.");
+                    etPassword2.setError("Die Passwörter stimmen nicht überein.");
                     return;
                 }
 
@@ -85,16 +96,36 @@ public class Register extends AppCompatActivity {
                 fAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
-                        if(task.isSuccessful()) {
-                            Toast.makeText(Register.this, "Account angelegt.", Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(getApplicationContext(), MainActivity.class));
+                        if (task.isSuccessful()) {
+                            //Username im Firebase-Profil speichern
+                            FirebaseUser user = fAuth.getCurrentUser();
+                            UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
+                                    .setDisplayName(username)
+                                    .build();
 
+                            user.updateProfile(profileUpdates).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> t) {
+                                    Toast.makeText(Register.this, "Account angelegt.", Toast.LENGTH_SHORT).show();
+                                    startActivity(new Intent(getApplicationContext(), MainActivity.class));
+                                    finish();
+                                }
+                            });
                         } else {
+                            progressBar.setVisibility(View.GONE);
                             Toast.makeText(Register.this, "Fehler. " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                         }
                     }
                 });
+            }
+        });
 
+        //"Hier einloggen" Listener
+        tvLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(getApplicationContext(), Login.class));
+                finish();
             }
         });
     }

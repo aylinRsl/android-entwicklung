@@ -32,9 +32,17 @@ public class MainActivity extends AppCompatActivity {
         tvWillkommen = findViewById(R.id.tvWillkommen);
         btnLogout = findViewById(R.id.btnLogout);
 
-        // E-Mail des eingeloggten Nutzers, Fallback auf den Intent-Extra
+        // Username (displayName) des eingeloggten Nutzers, Fallback auf E-Mail bzw. Intent-Extra
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        String name = (user != null) ? user.getEmail() : getIntent().getStringExtra("username");
+        String name;
+        if (user != null) {
+            name = user.getDisplayName();
+            if (name == null || name.isEmpty()) {
+                name = user.getEmail();
+            }
+        } else {
+            name = getIntent().getStringExtra("username");
+        }
         tvWillkommen.setText("Willkommen, " + name + "!");
 
         btnLogout.setOnClickListener(v -> {

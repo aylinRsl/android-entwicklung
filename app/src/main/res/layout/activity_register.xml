@@ -89,7 +89,7 @@
         app:layout_constraintVertical_bias="0.417" />
 
     <EditText
-        android:id="@+id/etPasswort2"
+        android:id="@+id/etPassword2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/box_bg"
@@ -102,8 +102,7 @@
         app:layout_constraintHorizontal_bias="0.488"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499" />
-
+        app:layout_constraintVertical_bias="0.495" />
     <CheckBox
         android:id="@+id/cbDatenschutz"
         android:layout_width="274dp"
@@ -142,16 +141,19 @@
         app:layout_constraintVertical_bias="0.833" />
 
     <TextView
-        android:id="@+id/textView4"
+        android:id="@+id/tvLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="12dp"
         android:text="Hier einloggen"
-        android:textColor="#03A9F4"
-        android:textColorLink="#03A9F4"
+        android:textColor="#BC04DE"
         android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.891" />
