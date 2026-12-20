@@ -55,7 +55,7 @@ public class Register extends AppCompatActivity {
 
         //Check ob schon ein Account existiert
         if (fAuth.getCurrentUser() != null) {
-            startActivity(new Intent(getApplicationContext(), MainActivity.class));
+            startActivity(new Intent(getApplicationContext(), HomeActivity.class));
             finish();
         }
 
@@ -107,7 +107,7 @@ public class Register extends AppCompatActivity {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> t) {
                                     Toast.makeText(Register.this, "Account angelegt.", Toast.LENGTH_SHORT).show();
-                                    startActivity(new Intent(getApplicationContext(), MainActivity.class));
+                                    startActivity(new Intent(getApplicationContext(), HomeActivity.class));
                                     finish();
                                 }
                             });

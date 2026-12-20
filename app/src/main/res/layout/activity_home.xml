@@ -5,7 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HomeActivity">
+    tools:context=".HomeActivity"
+    tools:ignore="ExtraText">
 
     <TextView
         android:id="@+id/HomeWillkommen"
@@ -78,5 +79,19 @@
         app:layout_constraintEnd_toEndOf="@id/RechnenButton"
         app:layout_constraintStart_toStartOf="@id/RechnenButton"
         app:layout_constraintTop_toTopOf="@id/EnglischButton" />
+
+    // vorrübergehend logout hier hinzugefügt
+
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="64dp"
+        android:text="Ausloggen"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/EnglischButton"
+        app:layout_constraintVertical_bias="1.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

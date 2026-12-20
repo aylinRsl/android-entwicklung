@@ -43,7 +43,7 @@ public class Login extends AppCompatActivity {
 
         // Schon eingeloggt? Dann direkt weiter
         if (fAuth.getCurrentUser() != null) {
-            startActivity(new Intent(getApplicationContext(), MainActivity.class));
+            startActivity(new Intent(getApplicationContext(), HomeActivity.class));
             finish();
         }
 
@@ -66,7 +66,7 @@ public class Login extends AppCompatActivity {
                 fAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Toast.makeText(Login.this, "Erfolgreich eingeloggt.", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(getApplicationContext(), MainActivity.class));
+                        startActivity(new Intent(getApplicationContext(), HomeActivity.class));
                         finish();
                     } else {
                         Toast.makeText(Login.this, "Fehler. " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
