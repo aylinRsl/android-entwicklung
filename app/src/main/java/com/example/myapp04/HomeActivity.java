@@ -27,7 +27,7 @@ public class HomeActivity extends AppCompatActivity {
         TextView tvWillkommen = findViewById(R.id.HomeWillkommen);
 
         ABCButton.setOnClickListener(v ->{
-            Intent intent = new Intent(HomeActivity.this, ABCActivity.class);
+            Intent intent = new Intent(HomeActivity.this, ABCLevelAuswahlActivity.class);
             startActivity(intent);
         });
 

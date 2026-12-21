@@ -36,7 +36,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ABCActivity"
+            android:name=".ABCLevelAuswahlActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ABCLevel1"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
