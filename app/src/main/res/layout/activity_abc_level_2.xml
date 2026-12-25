@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F7E8"
+    tools:context=".ABCLevel2">
+
+    <ImageView
+        android:id="@+id/bilderrahmen"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="64dp"
+        android:layout_marginEnd="8dp"
+        android:scaleType="fitXY"
+        app:layout_constraintDimensionRatio="H,401:273"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/titelLevel2ABC"
+        app:srcCompat="@drawable/bildrahmen_buchstabenfeld" />
+
+    <ImageView
+        android:id="@+id/lautsprecher"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="true"
+        android:contentDescription="Lautsprecher"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="@+id/bilderrahmen"
+        app:layout_constraintEnd_toEndOf="@+id/bilderrahmen"
+        app:layout_constraintHorizontal_bias="0.8"
+        app:layout_constraintStart_toStartOf="@+id/bilderrahmen"
+        app:layout_constraintTop_toTopOf="@+id/bilderrahmen"
+        app:srcCompat="@drawable/lautsprecher_bild"
+        app:layout_constraintWidth_percent="0.27"
+        app:layout_constraintDimensionRatio="H,1:1"/>
+
+    <TextView
+        android:id="@+id/titelLevel2ABC"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="29dp"
+        android:text="Level 2- Wörter lernen"
+        android:textColor="#1A237E"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/wort"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:autoSizeMaxTextSize="70sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="12sp"
+        android:autoSizeStepGranularity="1sp"
+        android:maxLines="1"
+        android:gravity="center"
+        android:paddingStart="40dp"
+        android:text="Affe"
+        android:textColor="#1A237E"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/bilderrahmen"
+        app:layout_constraintEnd_toStartOf="@+id/lautsprecher"
+        app:layout_constraintStart_toStartOf="@+id/bilderrahmen"
+        app:layout_constraintTop_toTopOf="@+id/bilderrahmen"
+   />
+
+    <TextView
+        android:id="@+id/seitenzahl"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="1/26"
+        android:textColor="#1A237E"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/titelLevel2ABC"
+        app:layout_constraintBaseline_toBaselineOf="@+id/titelLevel2ABC"/>
+
+    <ImageView
+        android:id="@+id/pfeilZuruck"
+        android:layout_width="69dp"
+        android:layout_height="56dp"
+        app:layout_constraintEnd_toStartOf="@+id/titelLevel2ABC"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/pfeilzurueck"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Zurück zur Levelauswahl"
+        app:layout_constraintBottom_toBottomOf="@+id/titelLevel2ABC"
+        app:layout_constraintTop_toTopOf="@+id/titelLevel2ABC"/>
+
+    <ImageView
+        android:id="@+id/pfeilLinks"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Vorheriges Wort"
+        app:layout_constraintWidth_percent="0.15"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:srcCompat="@drawable/pfeil_rechts"/>
+
+    <ImageView
+        android:id="@+id/pfeilRechts"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Nächstes Wort"
+        app:layout_constraintWidth_percent="0.15"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:srcCompat="@drawable/pfeil_links"/>
+
+    <ImageView
+        android:id="@+id/WortBild"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/affe"
+        app:layout_constraintWidth_percent="0.8"
+        app:layout_constraintTop_toBottomOf="@id/bilderrahmen"
+        app:layout_constraintBottom_toTopOf="@id/pfeilLinks"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+      />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

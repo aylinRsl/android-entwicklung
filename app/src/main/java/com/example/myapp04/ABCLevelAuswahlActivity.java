@@ -20,8 +20,16 @@ public class ABCLevelAuswahlActivity extends AppCompatActivity {
         setContentView(R.layout.activity_abc);
 
         ImageView level1 = findViewById(R.id.ABCLevel1);
+
         level1.setOnClickListener(v -> {
             Intent intent = new Intent(ABCLevelAuswahlActivity.this, ABCLevel1.class);
+            startActivity(intent);
+        });
+
+        ImageView level2 = findViewById(R.id.ABCLevel2);
+
+        level2.setOnClickListener(v -> {
+            Intent intent = new Intent(ABCLevelAuswahlActivity.this, ABCLevel2.class);
             startActivity(intent);
         });
 
