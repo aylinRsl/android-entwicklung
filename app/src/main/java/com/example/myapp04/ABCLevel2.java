@@ -28,7 +28,7 @@ public class ABCLevel2 extends AppCompatActivity {
             "Affe", "Bär", "Clown", "Delfin", "Elefant", "Fisch", "Giraffe",
             "Hund", "Igel", "Jacke", "Katze", "Löwe", "Maus", "Nashorn",
             "Orange", "Panda", "Qualle", "Rakete", "Sonne", "Tiger", "Uhr",
-            "Vogel", "Wolke", "Xylofon", "Yeti", "Zebra" };
+            "Vogel", "Wolke", "Xylophon", "Yeti", "Zebra" };
 
     private final int[] bilder = {
             R.drawable.affe,
