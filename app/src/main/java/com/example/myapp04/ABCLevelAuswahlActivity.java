@@ -9,7 +9,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 public class ABCLevelAuswahlActivity extends AppCompatActivity {
 
@@ -17,7 +16,7 @@ public class ABCLevelAuswahlActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_abc);
+        setContentView(R.layout.activity_abc_level_auswahl);
 
         ImageView level1 = findViewById(R.id.ABCLevel1);
 
@@ -32,6 +31,14 @@ public class ABCLevelAuswahlActivity extends AppCompatActivity {
             Intent intent = new Intent(ABCLevelAuswahlActivity.this, ABCLevel2.class);
             startActivity(intent);
         });
+
+        ImageView pfeilZuruck =findViewById(R.id.pfeilZuruck);
+
+        pfeilZuruck.setOnClickListener(v -> {
+            finish();
+        });
+
+        //TODO: Einstellungen sobald implementiert hinzufügen
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

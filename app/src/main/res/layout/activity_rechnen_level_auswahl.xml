@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="#F0F7E8"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RechnenLevelAuswahl">
+
+    <TextView
+            android:id="@+id/RechnenÜberschrift"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Zahlen lernen"
+            android:textColor="#1A237E"
+            android:textSize="35sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pfeilZuruck"/>
+
+    <ImageView
+            android:id="@+id/RechnenLevel1"
+            android:layout_width="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="56dp"
+            android:scaleType="fitCenter"
+            app:layout_constraintDimensionRatio="H,2.3:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/RechnenÜberschrift"
+            app:srcCompat="@drawable/abc_level_1"
+            android:clickable="true"
+            android:contentDescription="Rechnen Level 1"
+            android:focusable="true"/>
+
+    <ImageView
+            android:id="@+id/RechnenLevel2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="H,2.3:1"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:scaleType="fitCenter"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/RechnenLevel1"
+            app:srcCompat="@drawable/abc_level_2"
+            android:clickable="true"
+            android:contentDescription="Rechnen Level 2"
+            android:focusable="true"/>
+
+    <ImageView
+        android:id="@+id/pfeilZuruck"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintTop_toTopOf="parent"
+        android:clickable="true"
+        android:contentDescription="Zurück zum Homescreen"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/pfeilzurueck" />
+
+
+    <ImageView
+      android:id="@+id/einstellungenButton"
+      android:layout_width="0dp"
+      android:layout_height="0dp"
+      android:layout_marginEnd="16dp"
+      android:scaleType="fitCenter"
+      android:clickable="true"
+      android:focusable="true"
+      app:srcCompat="@drawable/einstellungen_icon"
+      android:contentDescription="Einstellungen"
+      app:layout_constraintWidth_percent="0.10"
+      app:layout_constraintDimensionRatio="H,1:1"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="@id/pfeilZuruck"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

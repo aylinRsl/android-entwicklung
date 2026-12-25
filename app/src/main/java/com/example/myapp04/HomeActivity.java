@@ -23,11 +23,17 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         ImageView ABCButton = findViewById(R.id.ABCButton);
+        ImageView RechnenButton = findViewById(R.id.RechnenButton);
         Button btnLogout = findViewById(R.id.btnLogout);
         TextView tvWillkommen = findViewById(R.id.HomeWillkommen);
 
         ABCButton.setOnClickListener(v ->{
             Intent intent = new Intent(HomeActivity.this, ABCLevelAuswahlActivity.class);
+            startActivity(intent);
+        });
+
+        RechnenButton.setOnClickListener(v ->{
+            Intent intent = new Intent(HomeActivity.this, RechnenLevelAuswahl.class);
             startActivity(intent);
         });
 

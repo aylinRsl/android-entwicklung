@@ -12,27 +12,26 @@
         android:id="@+id/ABCÜberschrift"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="92dp"
+        android:layout_marginTop="32dp"
         android:text="ABC lernen"
         android:textColor="#1A237E"
-        android:textSize="34sp"
+        android:textSize="35sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/pfeilZuruck"/>
 
     <ImageView
         android:id="@+id/ABCLevel1"
         android:layout_width="0dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_height="170dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,2.3:1"
         android:layout_marginTop="56dp"
-        android:scaleType="fitXY"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.476"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ABCÜberschrift"
+        app:layout_constraintTop_toBottomOf="@+id/ABCÜberschrift"
         app:srcCompat="@drawable/abc_level_1"
         android:clickable="true"
         android:contentDescription="ABC Level 1"
@@ -41,16 +40,48 @@
     <ImageView
         android:id="@+id/ABCLevel2"
         android:layout_width="0dp"
-        android:layout_height="170dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,2.3:1"
         android:layout_marginTop="12dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:scaleType="fitXY"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ABCLevel1"
+        app:layout_constraintTop_toBottomOf="@id/ABCLevel1"
         app:srcCompat="@drawable/abc_level_2"
         android:clickable="true"
         android:contentDescription="ABC Level 2"
-        android:focusable="true"/>
+        android:focusable="true" />
+
+    <ImageView
+        android:id="@+id/pfeilZuruck"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintTop_toTopOf="parent"
+        android:clickable="true"
+        android:contentDescription="Zurück zum Homescreen"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/pfeilzurueck" />
+
+
+    <ImageView
+        android:id="@+id/einstellungenButton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="16dp"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        app:srcCompat="@drawable/einstellungen_icon"
+        android:contentDescription="Einstellungen"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/pfeilZuruck"
+        />
 </androidx.constraintlayout.widget.ConstraintLayout>
