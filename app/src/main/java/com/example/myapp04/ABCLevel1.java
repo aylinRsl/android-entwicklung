@@ -22,6 +22,7 @@ public class ABCLevel1 extends AppCompatActivity {
     private ImageView lautsprecher;
     private ImageView pfeilZuruck;
     private TextToSpeech sprachausgabe;
+    private ImageView homeButton;
 
     private final String[] alphabet = {
             "A", "B", "C", "D", "E", "F", "G",
@@ -42,6 +43,7 @@ public class ABCLevel1 extends AppCompatActivity {
         pfeilRechts = findViewById(R.id.pfeilRechts);
         lautsprecher = findViewById(R.id.lautsprecher);
         pfeilZuruck = findViewById(R.id.pfeilZuruck);
+        homeButton = findViewById(R.id.homeButton);
         aktualisiereAnzeige();
 
         sprachausgabe = new TextToSpeech(this, status -> {
@@ -79,6 +81,14 @@ public class ABCLevel1 extends AppCompatActivity {
              startActivity(intent);
              finish();
     });
+        homeButton.setOnClickListener( v -> {
+            Intent intent = new Intent(ABCLevel1.this, HomeActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+            finish();
+        });
+
+        //Todo Einstellungen später hinzufügen
 }
 
     private void aktualisiereAnzeige() {

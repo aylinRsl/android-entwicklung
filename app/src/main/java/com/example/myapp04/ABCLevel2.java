@@ -23,6 +23,7 @@ public class ABCLevel2 extends AppCompatActivity {
     private ImageView lautsprecher;
     private ImageView pfeilZuruck;
     private TextToSpeech sprachausgabe;
+    private ImageView homeButton;
 
     private final String[] wörter = {
             "Affe", "Bär", "Clown", "Delfin", "Elefant", "Fisch", "Giraffe",
@@ -73,6 +74,7 @@ public class ABCLevel2 extends AppCompatActivity {
         pfeilRechts = findViewById(R.id.pfeilRechts);
         lautsprecher = findViewById(R.id.lautsprecher);
         pfeilZuruck = findViewById(R.id.pfeilZuruck);
+        homeButton = findViewById(R.id.homeButton);
 
         aktualisiereAnzeige();
 
@@ -111,6 +113,15 @@ public class ABCLevel2 extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+
+        homeButton.setOnClickListener( v -> {
+            Intent intent = new Intent(ABCLevel2.this, HomeActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+            finish();
+        });
+
+        //Todo Einstellungen später hinzufügen
     }
 
     private void aktualisiereAnzeige() {
