@@ -33,7 +33,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/RechnenÜberschrift"
-            app:srcCompat="@drawable/abc_level_1"
+            app:srcCompat="@drawable/rechnen_level_1"
             android:clickable="true"
             android:contentDescription="Rechnen Level 1"
             android:focusable="true"/>
@@ -50,7 +50,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/RechnenLevel1"
-            app:srcCompat="@drawable/abc_level_2"
+            app:srcCompat="@drawable/rechnen_level_2"
             android:clickable="true"
             android:contentDescription="Rechnen Level 2"
             android:focusable="true"/>
