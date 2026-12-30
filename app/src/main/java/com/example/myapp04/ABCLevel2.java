@@ -15,6 +15,7 @@ import android.content.Intent;
 
 public class ABCLevel2 extends AppCompatActivity {
 
+    private static final String LEVEL_ID = "ABCLevel2";
     private TextView wort;
     private ImageView wortBild;
     private TextView seitenzahl;
@@ -77,6 +78,13 @@ public class ABCLevel2 extends AppCompatActivity {
         homeButton = findViewById(R.id.homeButton);
 
         aktualisiereAnzeige();
+        SpielstandRepository.fortschrittLaden(LEVEL_ID, index -> {
+            if (aktuellerIndex == 0 && index > 0) {
+                aktuellerIndex = Math.min(index, wörter.length -1 );
+                aktualisiereAnzeige();
+            }
+        });
+
 
         sprachausgabe = new TextToSpeech(this, status -> {
             if(status == TextToSpeech.SUCCESS) {
@@ -123,7 +131,12 @@ public class ABCLevel2 extends AppCompatActivity {
 
         //Todo Einstellungen später hinzufügen
     }
-
+    @Override
+    protected void onPause() {
+        super.onPause();
+        //Spielstand speichern, sobald das Level verlassen wird
+        SpielstandRepository.fortschrittSpeichern(LEVEL_ID, aktuellerIndex, wörter.length);
+    }
     private void aktualisiereAnzeige() {
         wort.setText(wörter[aktuellerIndex]);
         wortBild.setImageResource(bilder[aktuellerIndex]);

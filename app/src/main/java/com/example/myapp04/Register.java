@@ -106,6 +106,8 @@ public class Register extends AppCompatActivity {
                             user.updateProfile(profileUpdates).addOnCompleteListener(new OnCompleteListener<Void>() {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> t) {
+                                    //Nutzer*Innen Dokument in Firestore anlegen
+                                    SpielstandRepository.benutzerAnlegen(username, email);
                                     Toast.makeText(Register.this, "Account angelegt.", Toast.LENGTH_SHORT).show();
                                     startActivity(new Intent(getApplicationContext(), HomeActivity.class));
                                     finish();

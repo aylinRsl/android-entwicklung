@@ -30,6 +30,7 @@ public class ABCLevel1 extends AppCompatActivity {
             "O", "P", "Q", "R", "S", "T", "U",
             "V", "W", "X", "Y", "Z" };
     private int aktuellerIndex = 0;
+    private static final String LEVEL_ID = "ABCLevel1"; //Für Spielstand speichern
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +46,13 @@ public class ABCLevel1 extends AppCompatActivity {
         pfeilZuruck = findViewById(R.id.pfeilZuruck);
         homeButton = findViewById(R.id.homeButton);
         aktualisiereAnzeige();
+
+        SpielstandRepository.fortschrittLaden(LEVEL_ID, index -> {
+            if (aktuellerIndex == 0 && index > 0) {
+                aktuellerIndex = Math.min(index, alphabet.length -1 );
+                aktualisiereAnzeige();
+            }
+        });
 
         sprachausgabe = new TextToSpeech(this, status -> {
             if(status == TextToSpeech.SUCCESS) {
@@ -90,6 +98,13 @@ public class ABCLevel1 extends AppCompatActivity {
 
         //Todo Einstellungen später hinzufügen
 }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        //Spielstand speichern, sobald das Level verlassen wird
+        SpielstandRepository.fortschrittSpeichern(LEVEL_ID, aktuellerIndex, alphabet.length);
+    }
 
     private void aktualisiereAnzeige() {
             buchstabe.setText(alphabet[aktuellerIndex]);

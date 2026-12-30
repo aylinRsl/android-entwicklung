@@ -33,7 +33,7 @@ public class SpielstandRepository {
     }
 
     //Nach der Registrierung aufrufen: legt das Nutzer-Dokument an
-    public static void benutzerAnkegen(String username, String email) {
+    public static void benutzerAnlegen(String username, String email) {
         String uid = uid();
         if (uid == null)
             return;
